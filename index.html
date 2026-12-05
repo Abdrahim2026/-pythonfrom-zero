@@ -1,490 +1,299 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أكاديمية بايثون الاحترافية | تعلم بايثون من الصفر</title>
-    <!-- استيراد خط العربي وتصميم الأيقونات -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #f59e0b;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --gray: #64748b;
-            --border: #e2e8f0;
-            --code-bg: #1e293b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية Python Pro</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
 
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+body{
+background:#0f172a;
+color:white;
+display:flex;
+height:100vh;
+overflow:hidden;
+}
 
-        /* رأس الصفحة (Navbar) */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+.sidebar{
+width:300px;
+background:#1e293b;
+overflow-y:auto;
+padding:20px;
+border-left:2px solid #334155;
+}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--primary);
-            text-decoration: none;
-        }
+.logo{
+font-size:28px;
+font-weight:bold;
+text-align:center;
+margin-bottom:20px;
+color:#38bdf8;
+}
 
-        .logo i {
-            color: var(--secondary);
-        }
+.lesson-btn{
+display:block;
+width:100%;
+background:#334155;
+color:white;
+border:none;
+padding:12px;
+margin-bottom:10px;
+cursor:pointer;
+border-radius:10px;
+transition:0.3s;
+font-size:15px;
+}
 
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-        }
+.lesson-btn:hover{
+background:#38bdf8;
+transform:translateX(-5px);
+}
 
-        .nav-links a {
-            text-decoration: none;
-            color: var(--gray);
-            font-weight: 600;
-            transition: color 0.3s;
-        }
+.content{
+flex:1;
+padding:40px;
+overflow-y:auto;
+}
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+.hero{
+text-align:center;
+margin-bottom:40px;
+}
 
-        /* هيكل الصفحة الرئيسي */
-        .main-container {
-            display: flex;
-            flex: 1;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
+.hero h1{
+font-size:50px;
+color:#38bdf8;
+margin-bottom:15px;
+}
 
-        /* الشريط الجانبي (قائمة الدروس) */
-        aside {
-            width: 320px;
-            background: #ffffff;
-            border-left: 1px solid var(--border);
-            height: calc(100vh - 73px);
-            position: sticky;
-            top: 73px;
-            overflow-y: auto;
-            padding: 1.5rem 1rem;
-        }
+.hero p{
+font-size:20px;
+color:#cbd5e1;
+}
 
-        aside h3 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 5px;
-        }
+.lesson-card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
 
-        .lesson-list {
-            list-style: none;
-        }
+.lesson-card h2{
+margin-bottom:15px;
+color:#38bdf8;
+}
 
-        .lesson-item {
-            padding: 12px 15px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--gray);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.lesson-card p{
+line-height:1.8;
+font-size:18px;
+}
 
-        .lesson-item:hover {
-            background-color: #eff6ff;
-            color: var(--primary);
-        }
-
-        .lesson-item.active {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .lesson-item i {
-            font-size: 0.85rem;
-        }
-
-        /* محتوى الدرس الرئيسي */
-        main {
-            flex: 1;
-            padding: 2.5rem;
-            background: #ffffff;
-            margin: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            min-height: 500px;
-        }
-
-        .lesson-content h1 {
-            font-size: 2rem;
-            color: var(--dark);
-            margin-bottom: 1.5rem;
-        }
-
-        .lesson-content p {
-            line-height: 1.8;
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-        }
-
-        /* صندوق الكود البرمجي */
-        .code-box {
-            background: var(--code-bg);
-            color: #38bdf8;
-            padding: 1.5rem;
-            border-radius: 8px;
-            font-family: 'Courier New', Courier, monospace;
-            direction: ltr;
-            text-align: left;
-            margin: 1.5rem 0;
-            position: relative;
-            overflow-x: auto;
-        }
-
-        .code-box::before {
-            content: "Python";
-            position: absolute;
-            top: 5px;
-            left: 15px;
-            font-size: 0.75rem;
-            color: #94a3b8;
-            text-transform: uppercase;
-        }
-
-        .code-output {
-            background: #0f172a;
-            color: #4ade80;
-            padding: 1rem;
-            border-radius: 0 0 8px 8px;
-            border-top: 1px dashed #334155;
-            font-family: 'Courier New', Courier, monospace;
-            direction: ltr;
-            text-align: left;
-            margin-bottom: 1.5rem;
-        }
-
-        /* أزرار التنقل بين الدروس */
-        .navigation-btns {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 3rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background: var(--primary-dark);
-        }
-
-        /* التذييل (Footer) */
-        footer {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 1.5rem;
-            margin-top: auto;
-            font-size: 0.9rem;
-        }
-
-        /* التجاوب مع الهواتف المحمولة */
-        @media (max-width: 900px) {
-            .main-container {
-                flex-direction: column;
-            }
-            aside {
-                width: 100%;
-                height: auto;
-                position: relative;
-                top: 0;
-            }
-            main {
-                margin: 10px;
-                padding: 1.5rem;
-            }
-        }
-    </style>
+code{
+display:block;
+background:#0f172a;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+color:#22c55e;
+direction:ltr;
+text-align:left;
+white-space:pre-wrap;
+}
+</style>
 </head>
 <body>
 
-    <!-- الهيدر -->
-    <header>
-        <a href="#" class="logo">
-            <i class="fa-brands fa-python"></i> بايثون بروفيشنال
-        </a>
-        <ul class="nav-links">
-            <li><a href="#">الرئيسية</a></li>
-            <li><a href="#">الدروس</a></li>
-            <li><a href="#">المشاريع</a></li>
-            <li><a href="#">من نحن</a></li>
-        </ul>
-    </header>
+<div class="sidebar">
+<div class="logo">🐍 Python Pro</div>
 
-    <!-- الحاوية الرئيسية -->
-    <div class="main-container">
-        
-        <!-- الشريط الجانبي (قائمة الـ 20 درس) -->
-        <aside>
-            <h3>محتوى الكورس (20 درس)</h3>
-            <ul class="lesson-list" id="lessonList">
-                <!-- سيتم تعبئة الدروس عبر جافاسكريبت أو يدوياً -->
-            </ul>
-        </aside>
+<button class="lesson-btn" onclick="showLesson(1)">الدرس 1: مقدمة Python</button>
+<button class="lesson-btn" onclick="showLesson(2)">الدرس 2: تثبيت Python</button>
+<button class="lesson-btn" onclick="showLesson(3)">الدرس 3: المتغيرات</button>
+<button class="lesson-btn" onclick="showLesson(4)">الدرس 4: أنواع البيانات</button>
+<button class="lesson-btn" onclick="showLesson(5)">الدرس 5: الإدخال والإخراج</button>
+<button class="lesson-btn" onclick="showLesson(6)">الدرس 6: العمليات الحسابية</button>
+<button class="lesson-btn" onclick="showLesson(7)">الدرس 7: شروط If</button>
+<button class="lesson-btn" onclick="showLesson(8)">الدرس 8: حلقات For</button>
+<button class="lesson-btn" onclick="showLesson(9)">الدرس 9: حلقات While</button>
+<button class="lesson-btn" onclick="showLesson(10)">الدرس 10: الدوال</button>
+<button class="lesson-btn" onclick="showLesson(11)">الدرس 11: القوائم</button>
+<button class="lesson-btn" onclick="showLesson(12)">الدرس 12: Tuples</button>
+<button class="lesson-btn" onclick="showLesson(13)">الدرس 13: Dictionaries</button>
+<button class="lesson-btn" onclick="showLesson(14)">الدرس 14: Sets</button>
+<button class="lesson-btn" onclick="showLesson(15)">الدرس 15: الملفات</button>
+<button class="lesson-btn" onclick="showLesson(16)">الدرس 16: الاستثناءات</button>
+<button class="lesson-btn" onclick="showLesson(17)">الدرس 17: البرمجة الكائنية OOP</button>
+<button class="lesson-btn" onclick="showLesson(18)">الدرس 18: المكتبات</button>
+<button class="lesson-btn" onclick="showLesson(19)">الدرس 19: APIs</button>
+<button class="lesson-btn" onclick="showLesson(20)">الدرس 20: مشروع نهائي</button>
+</div>
 
-        <!-- مساحة عرض الدرس والشرح -->
-        <main>
-            <div class="lesson-content" id="lessonContainer">
-                <!-- سيتم عرض المحتوى هنا ديناميكياً -->
-            </div>
-        </main>
+<div class="content">
 
-    </div>
+<div class="hero">
+<h1>أكاديمية Python Pro</h1>
+<p>تعلم لغة Python من الصفر إلى الاحتراف عبر 20 درسًا متكاملًا</p>
+</div>
 
-    <!-- التذييل -->
-    <footer>
-        جميع الحقوق محفوظة &copy; 2026 - منصة تعلم بايثون الاحترافية
-    </footer>
+<div class="lesson-card" id="lesson-content">
 
-    <!-- سكربت جافاسكريبت لإدارة الدروس وتغيير المحتوى -->
-    <script>
-        // قاعدة بيانات مبسطة للـ 20 درس
-        const lessons = [
-            {
-                title: "الدرس 1: مقدمة عن لغة بايثون وتثبيتها",
-                desc: "في هذا الدرس، ستتعرف على سبب اختيار لغة بايثون، مجالات استخدامها الواسعة (كالذكاء الاصطناعي وتطوير الويب)، وكيفية تثبيتها على جهازك.",
-                code: "# طباعة أول رسالة ترحيبية\nprint('أهلاً بك في عالم بايثون!')",
-                output: "أهلاً بك في عالم بايثون!"
-            },
-            {
-                title: "الدرس 2: المتغيرات وأنواع البيانات الأساسية",
-                desc: "المتغيرات هي بمثابة صندوق لتخزين البيانات. سنتعرف على الأرقام (Integers/Floats) والنصوص (Strings).",
-                code: "name = 'أحمد'\nage = 20\nprint('الاسم:', name)\nprint('العمر:', age)",
-                output: "الاسم: أحمد\nالعمر: 20"
-            },
-            {
-                title: "الدرس 3: العمليات الحسابية في بايثون",
-                desc: "كيفية استخدام بايثون كآلة حاسبة لإجراء العمليات الحسابية الأساسية كالجمع، الطرح، الضرب، والقسمة.",
-                code: "x = 10\ny = 5\nsum_result = x + y\nprint('الناتج يساوي:', sum_result)",
-                output: "الناتج يساوي: 15"
-            },
-            {
-                title: "الدرس 4: استقبال مدخلات المستخدم (Input)",
-                desc: "كيفية جعل البرنامج تفاعلياً بحيث يسمح للمستخدم بإدخال بيانات وقراءتها عبر الشاشة.",
-                code: "username = input('ما هو اسمك؟ ')\nprint('مرحباً بك، ' + username)",
-                output: "ما هو اسمك؟ [محمد]\nمرحباً بك، محمد"
-            },
-            {
-                title: "الدرس 5: الجمل الشرطية (If, Elif, Else)",
-                desc: "اتخاذ القرارات داخل الكود بناءً على تحقق شروط معينة باستخدام الجمل الشرطية.",
-                code: "score = 85\nif score >= 50:\n    print('ناجح!')\nelse:\n    print('راسب')",
-                output: "ناجح!"
-            },
-            {
-                title: "الدرس 6: القوائم (Lists)",
-                desc: "كيفية تخزين مجموعة من البيانات في متغير واحد وترتيبها والتعديل عليها.",
-                code: "fruits = ['تفاح', 'موز', 'برتقال']\nprint(fruits[0])  # طباعة العنصر الأول",
-                output: "تفاح"
-            },
-            {
-                title: "الدرس 7: الحلقات التكرارية (For Loop)",
-                desc: "تكرار تنفيذ مقطع برمجى لعدد محدد من المرات وبشكل تلقائي وسريع.",
-                code: "for i in range(1, 4):\n    print('الرقم الحالي:', i)",
-                output: "الرقم الحالي: 1\nالرقم الحالي: 2\nالرقم الحالي: 3"
-            },
-            {
-                title: "الدرس 8: الحلقات التكرارية (While Loop)",
-                desc: "استخدام حلقة while لتكرار الكود طالما أن الشرط لا يزال صحيحاً.",
-                code: "count = 3\nwhile count > 0:\n    print('العد التنازلي:', count)\n    count -= 1",
-                output: "العد التنازلي: 3\nالعد التنازلي: 2\nالعد التنازلي: 1"
-            },
-            {
-                title: "الدرس 9: الدوال (Functions)",
-                desc: "إنشاء أجزاء كود قابلة لإعادة الاستخدام لتنظيم البرنامج وتقليل التكرار (def).",
-                code: "def greet(name):\n    return f'مرحباً، {name}!'\n\nprint(greet('سارة'))",
-                output: "مرحباً، سارة!"
-            },
-            {
-                title: "الدرس 10: القواميس (Dictionaries)",
-                desc: "هياكل بيانات متقدمة تخزن البيانات على شكل مفتاح وقيمة (Key-Value Pairs).",
-                code: "student = {'name': 'علي', 'age': 22, 'major': 'هندسة'}\nprint(student['major'])",
-                output: "هندسة"
-            },
-            {
-                title: "الدرس 11: التعامل مع النصوص (String Methods)",
-                desc: "طرق متقدمة لمعالجة النصوص مثل تحويلها لأحرف صغيرة أو كبيرة أو استبدال كلمات.",
-                code: "text = 'python programming'\nprint(text.upper())",
-                output: "PYTHON PROGRAMMING"
-            },
-            {
-                title: "الدرس 12: التعامل مع الأخطاء (Try / Except)",
-                desc: "كيفية حماية برنامجك من الانهيار عند حدوث أخطاء غير متوقعة أثناء التشغيل.",
-                code: "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print('خطأ: لا يمكن القسمة على الصفر!')",
-                output: "خطأ: لا يمكن القسمة على الصفر!"
-            },
-            {
-                title: "الدرس 13: التعامل مع الملفات (Files I/O)",
-                desc: "كيفية قراءة وكتابة الملفات الخارجية النصية (txt) باستخدام بايثون.",
-                code: "# كتابة ملف جديد\nwith open('note.txt', 'w') as f:\n    f.write('مرحباً من بايثون!')\nprint('تم إنشاء الملف بنجاح')",
-                output: "تم إنشاء الملف بنجاح"
-            },
-            {
-                title: "الدرس 14: البرمجة كائنية التوجه (OOP - Classes)",
-                desc: "مفهوم الأصناف (Classes) والكائنات (Objects) لتنظيم الأكواد بشكل هندسي واحترافي.",
-                code: "class Car:\n    def __init__(self, brand):\n        self.brand = brand\n\nmy_car = Car('Toyota')\nprint(my_car.brand)",
-                output: "Toyota"
-            },
-            {
-                title: "الدرس 15: الوحدات والمكتبات (Modules & Import)",
-                desc: "استيراد مكتبات جاهزة لتوفير الوقت والجهد مثل مكتبة الرياضيات Math أو العشوائية Random.",
-                code: "import math\nprint('جذر الرقم 16 هو:', math.sqrt(16))",
-                output: "جذر الرقم 16 هو: 4.0"
-            },
-            {
-                title: "الدرس 16: العمليات على التواريخ (Datetime)",
-                desc: "كيفية جلب التاريخ والوقت الحالي وتنسيقهما داخل البرامج.",
-                code: "import datetime\nnow = datetime.datetime.now()\nprint('السنة الحالية:', now.year)",
-                output: "السنة الحالية: 2026"
-            },
-            {
-                title: "الدرس 17: المجموعات (Sets & Tuples)",
-                desc: "أنواع بيانات إضافية لحفظ البيانات بطرق غير قابلة للتعديل أو منع التكرار.",
-                code: "my_set = {1, 2, 2, 3}\nprint('بدون تكرار:', my_set)",
-                output: "بدون تكرار: {1, 2, 3}"
-            },
-            {
-                title: "الدرس 18: الفلترة المتقدمة (List Comprehension)",
-                desc: "طريقة ذكية ومختصرة جداً لإنشاء وتصفية القوائم في سطر برمجي واحد.",
-                code: "evens = [x for x in range(10) if x % 2 == 0]\nprint(evens)",
-                output: "[0, 2, 4, 6, 8]"
-            },
-            {
-                title: "الدرس 19: البرمجة غير المتزامنة (Asyncio)",
-                desc: "أساسيات تنفيذ المهام المتعددة في نفس الوقت دون انتظار انتهاء المهمة البطيئة.",
-                code: "import asyncio\nasync def main():\n    print('انتظار...')\nasyncio.run(main())",
-                output: "انتظار..."
-            },
-            {
-                title: "الدرس 20: مشروع عملي متكامل (آلة حاسبة متقدمة)",
-                desc: "تجميع كل ما تعلمناه في الدروس السابقة لبناء برنامج تطبيقي حقيقي ومفيد.",
-                code: "def add(a, b): return a + b\nprint('النتيجة النهائية للمشروع:', add(5, 5))",
-                output: "النتيجة النهائية للمشروع: 10"
-            }
-        ];
+<h2>مرحبًا بك</h2>
 
-        let currentLessonIndex = 0;
+<p>
+اختر درسًا من القائمة الجانبية لبدء تعلم Python.
+ستنتقل بين 20 درسًا يغطي جميع أساسيات البرمجة حتى المشاريع العملية.
+</p>
 
-        // دالة عرض الدرس
-        function renderLesson(index) {
-            currentLessonIndex = index;
-            const lesson = lessons[index];
-            
-            // تحديث محتوى الصفحة
-            const container = document.getElementById('lessonContainer');
-            container.innerHTML = `
-                <h1>${lesson.title}</h1>
-                <p>${lesson.desc}</p>
-                
-                <h3>مثال برمجي:</h3>
-                <div class="code-box">${lesson.code.replace(/\n/g, '<br>')}</div>
-                
-                <h3>الناتج المتوقع:</h3>
-                <div class="code-output">${lesson.output.replace(/\n/g, '<br>')}</div>
+</div>
 
-                <div class="navigation-btns">
-                    <button class="btn" onclick="prevLesson()" ${index === 0 ? 'style="opacity:0.5;cursor:not-allowed;"' : ''}>الدرس السابق</button>
-                    <button class="btn" onclick="nextLesson()" ${index === lessons.length - 1 ? 'style="opacity:0.5;cursor:not-allowed;"' : ''}>الدرس التالي</button>
-                </div>
-            `;
+</div>
 
-            // تحديث قائمة الشريط الجانبي (Active state)
-            const items = document.querySelectorAll('.lesson-item');
-            items.forEach((item, idx) => {
-                if (idx === index) {
-                    item.classList.add('active');
-                } else {
-                    item.classList.remove('active');
-                }
-            });
-        }
+<script>
 
-        // بناء قائمة الدروس الجانبية تلقائياً
-        function buildSidebar() {
-            const listEl = document.getElementById('lessonList');
-            lessons.forEach((lesson, index) => {
-                const li = document.createElement('li');
-                li.className = `lesson-item ${index === 0 ? 'active' : ''}`;
-                li.innerHTML = `<i class="fa-solid fa-book-open"></i> ${lesson.title}`;
-                li.onclick = () => renderLesson(index);
-                listEl.appendChild(li);
-            });
-        }
+const lessons = {
 
-        function nextLesson() {
-            if (currentLessonIndex < lessons.length - 1) {
-                renderLesson(currentLessonIndex + 1);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
+1:{
+title:"مقدمة Python",
+text:"Python لغة برمجة قوية وسهلة التعلم تستخدم في تطوير المواقع والذكاء الاصطناعي وتحليل البيانات.",
+code:'print("Hello World")'
+},
 
-        function prevLesson() {
-            if (currentLessonIndex > 0) {
-                renderLesson(currentLessonIndex - 1);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
+2:{
+title:"تثبيت Python",
+text:"قم بتنزيل Python من الموقع الرسمي ثم تحقق من التثبيت عبر الطرفية.",
+code:"python --version"
+},
 
-        // التشغيل الأولي عند تحميل الصفحة
-        window.onload = () => {
-            buildSidebar();
-            renderLesson(0);
-        };
-    </script>
+3:{
+title:"المتغيرات",
+text:"المتغيرات تستخدم لتخزين البيانات.",
+code:'name = "Ali"\nage = 20'
+},
+
+4:{
+title:"أنواع البيانات",
+text:"أشهر الأنواع هي النصوص والأرقام والقيم المنطقية.",
+code:'text = "Hello"\nnumber = 10\nstatus = True'
+},
+
+5:{
+title:"الإدخال والإخراج",
+text:"الحصول على بيانات من المستخدم.",
+code:'name = input("اكتب اسمك: ")\nprint(name)'
+},
+
+6:{
+title:"العمليات الحسابية",
+text:"يمكن إجراء العمليات الرياضية بسهولة.",
+code:'print(10 + 5)\nprint(10 * 5)'
+},
+
+7:{
+title:"شروط If",
+text:"تنفيذ أوامر عند تحقق شرط معين.",
+code:'age = 18\nif age >= 18:\n print("بالغ")'
+},
+
+8:{
+title:"حلقات For",
+text:"تكرار الأوامر عددًا معينًا من المرات.",
+code:'for i in range(5):\n print(i)'
+},
+
+9:{
+title:"حلقات While",
+text:"استمرار التكرار ما دام الشرط صحيحًا.",
+code:'x = 1\nwhile x <= 5:\n print(x)\n x+=1'
+},
+
+10:{
+title:"الدوال",
+text:"تنظيم الكود وإعادة استخدامه.",
+code:'def hello():\n print("Hello")'
+},
+
+11:{
+title:"القوائم",
+text:"تخزين عدة قيم في متغير واحد.",
+code:'cars=["BMW","Audi","Tesla"]'
+},
+
+12:{
+title:"Tuples",
+text:"مثل القوائم لكن غير قابلة للتعديل.",
+code:'colors=("Red","Blue")'
+},
+
+13:{
+title:"Dictionaries",
+text:"تخزين البيانات بنظام المفتاح والقيمة.",
+code:'user={"name":"Ali","age":20}'
+},
+
+14:{
+title:"Sets",
+text:"مجموعة عناصر فريدة بدون تكرار.",
+code:'numbers={1,2,3,4}'
+},
+
+15:{
+title:"الملفات",
+text:"قراءة الملفات وكتابتها.",
+code:'file=open("test.txt")'
+},
+
+16:{
+title:"الاستثناءات",
+text:"التعامل مع الأخطاء أثناء التشغيل.",
+code:'try:\n print(10/0)\nexcept:\n print("خطأ")'
+},
+
+17:{
+title:"OOP",
+text:"البرمجة الكائنية تعتمد على الكائنات والكلاسات.",
+code:'class User:\n pass'
+},
+
+18:{
+title:"المكتبات",
+text:"استخدام مكتبات جاهزة لتسريع التطوير.",
+code:'import math\nprint(math.sqrt(25))'
+},
+
+19:{
+title:"APIs",
+text:"الحصول على بيانات من خدمات خارجية.",
+code:'import requests'
+},
+
+20:{
+title:"المشروع النهائي",
+text:"إنشاء تطبيق متكامل يوظف جميع المهارات المكتسبة.",
+code:'print("Final Project")'
+}
+
+};
+
+function showLesson(id){
+
+document.getElementById("lesson-content").innerHTML=
+`
+<h2>${lessons[id].title}</h2>
+<p>${lessons[id].text}</p>
+<code>${lessons[id].code}</code>
+`;
+
+}
+
+</script>
+
 </body>
 </html>
+
